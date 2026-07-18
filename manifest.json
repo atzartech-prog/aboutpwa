@@ -1,0 +1,33 @@
+{
+  "name": "PWA Academy - Belajar PWA",
+  "short_name": "PWALabs",
+  "description": "Aplikasi interaktif untuk belajar serba-serbi Progressive Web App (PWA) dengan simulasi dan kuis.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4364F7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Mulai Kuis",
+      "short_name": "Kuis",
+      "url": "./index.html#quiz",
+      "description": "Langsung ke menu Kuis PWA"
+    },
+    {
+      "name": "Sandbox SW",
+      "short_name": "Sandbox",
+      "url": "./index.html#sandbox",
+      "description": "Mainkan simulasi Service Worker"
+    }
+  ]
+}

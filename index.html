@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PWA Academy - Belajar Serba-Serbi PWA</title>
+  
+  <!-- Web App Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4364F7">
+  
+  <!-- Apple Touch Icon & Meta -->
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="logo-container">
+          <svg viewBox="0 0 512 512" class="header-logo">
+            <use href="icon.svg#bg-grad"></use>
+            <path d="M280,120 L160,260 L240,260 L200,400 L352,220 L272,220 Z" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>PWA Academy</h1>
+          <span class="tagline">Kuasai Progressive Web Apps</span>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Online/Offline Badge -->
+        <div id="connection-badge" class="connection-badge online">
+          <span class="dot"></span>
+          <span class="label">Online</span>
+        </div>
+        
+        <!-- PWA Install Button -->
+        <button id="btn-install" class="btn btn-install">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Instal Aplikasi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <nav class="nav-menu">
+        <a href="#belajar" class="nav-item active" data-tab="belajar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          <span>Dasar PWA</span>
+        </a>
+        <a href="#sandbox" class="nav-item" data-tab="sandbox">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="9" x2="15" y2="15"></line><line x1="15" y1="9" x2="9" y2="15"></line></svg>
+          <span>Sandbox SW</span>
+        </a>
+        <a href="#manifest" class="nav-item" data-tab="manifest">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          <span>Manifest Simulator</span>
+        </a>
+        <a href="#kuis" class="nav-item" data-tab="kuis">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
+          <span>Kuis Interaktif</span>
+        </a>
+        <a href="#audit" class="nav-item" data-tab="audit">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span>Lighthouse Audit</span>
+        </a>
+      </nav>
+      
+      <!-- User Progress Card inside sidebar -->
+      <div class="progress-card">
+        <div class="progress-header">
+          <span>Progres Belajar</span>
+          <span id="overall-progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-container">
+          <div id="overall-progress-bar" class="progress-bar" style="width: 0%"></div>
+        </div>
+        <div class="badges-row" id="sidebar-badges">
+          <!-- Badges dynamically added here -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- SECTION 1: BELAJAR (Dasar PWA) -->
+      <section id="tab-belajar" class="tab-content active">
+        <div class="section-header">
+          <h2>Mengenal Progressive Web App (PWA)</h2>
+          <p>Pelajari konsep fundamental dan pilar utama yang mendasari PWA.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-hero">
+            <h3>Apa itu PWA?</h3>
+            <p><strong>Progressive Web App (PWA)</strong> adalah metodologi pengembangan aplikasi yang menggabungkan keunggulan jangkauan luas dari <strong>web browser</strong> dengan pengalaman interaktif dan performa tinggi dari <strong>aplikasi native</strong> (Android/iOS).</p>
+            <p>PWA dibangun menggunakan standar teknologi web modern (HTML, CSS, JS) tetapi dapat diinstal di beranda (home screen), mengirim notifikasi push, serta berjalan tanpa koneksi internet (offline).</p>
+            <div class="quote-box">
+              "PWA memberikan yang terbaik dari dua dunia: kenyamanan akses web dan ketangguhan aplikasi native."
+            </div>
+          </div>
+          
+          <div class="card">
+            <h3>3 Pilar Utama PWA</h3>
+            <div class="pillars-container">
+              <div class="pillar-item">
+                <div class="pillar-icon bg-blue-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>Capable (Mampu)</h4>
+                  <p>Mampu menjangkau fungsionalitas hardware seperti sensor, kontak, file system, notifikasi, dan NFC.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon bg-blue-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>Reliable (Andal)</h4>
+                  <p>Cepat dimuat dan tetap berfungsi meskipun jaringan lambat atau terputus berkat caching cerdas.</p>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <div class="pillar-icon bg-blue-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                </div>
+                <div class="pillar-text">
+                  <h4>Installable (Dapat Diinstal)</h4>
+                  <p>Bisa ditambahkan ke layar utama layaknya aplikasi native tanpa harus melalui App Store atau Play Store.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h3>Komponen Utama PWA</h3>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-clickable" onclick="showComponentDetail('sw')">
+            <div class="card-badge">Wajib</div>
+            <div class="card-icon-header text-blue">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.83 5.17a2.12 2.12 0 0 0-3 0l-7 7-7-7a2.12 2.12 0 0 0-3 3l7 7-7 7a2.12 2.12 0 0 0 3 3l7-7 7 7a2.12 2.12 0 0 0 3-3l-7-7 7-7a2.12 2.12 0 0 0 0-3z"></path></svg>
+            </div>
+            <h4>1. Service Worker</h4>
+            <p>Skrip latar belakang yang bertindak sebagai proxy jaringan. Mengontrol caching, request, dan sinkronisasi data offline.</p>
+            <span class="learn-more">Pelajari Detail &rarr;</span>
+          </div>
+
+          <div class="card card-clickable" onclick="showComponentDetail('manifest')">
+            <div class="card-badge">Wajib</div>
+            <div class="card-icon-header text-cyan">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+            </div>
+            <h4>2. Web App Manifest</h4>
+            <p>File konfigurasi JSON yang memberi tahu browser bagaimana aplikasi Anda harus berperilaku saat diinstal (ikon, warna, orientasi).</p>
+            <span class="learn-more">Pelajari Detail &rarr;</span>
+          </div>
+
+          <div class="card card-clickable" onclick="showComponentDetail('https')">
+            <div class="card-badge">Wajib</div>
+            <div class="card-icon-header text-blue-dark">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            <h4>3. Protokol HTTPS</h4>
+            <p>Keamanan mutlak. Karena Service Worker dapat mengintersep koneksi jaringan, PWA harus disajikan melalui HTTPS yang aman.</p>
+            <span class="learn-more">Pelajari Detail &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Detail Modal Simulator (Overlay) -->
+        <div id="detail-modal" class="modal">
+          <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body-content">
+              <!-- Content loaded dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h3>Strategi Caching Service Worker</h3>
+        </div>
+
+        <div class="strategy-selector-container">
+          <div class="strategy-tabs">
+            <button class="strategy-tab active" onclick="selectStrategy('cache-first')">Cache First</button>
+            <button class="strategy-tab" onclick="selectStrategy('network-first')">Network First</button>
+            <button class="strategy-tab" onclick="selectStrategy('stale-revalidate')">Stale-While-Revalidate</button>
+          </div>
+          
+          <div class="strategy-display card">
+            <div id="strategy-info">
+              <!-- Dynamically populated -->
+            </div>
+            <div class="strategy-visualizer">
+              <div class="visualizer-nodes">
+                <div class="v-node node-client">
+                  <div class="node-icon">📱</div>
+                  <span>Aplikasi</span>
+                </div>
+                <div class="v-arrow arrow-1">
+                  <span class="arrow-text" id="arrow-client-sw">Request</span>
+                  <div class="arrow-line"></div>
+                </div>
+                <div class="v-node node-sw">
+                  <div class="node-icon">⚙️</div>
+                  <span>Service Worker</span>
+                </div>
+                <div class="sw-branches">
+                  <div class="v-arrow arrow-2-top">
+                    <span class="arrow-text" id="arrow-sw-cache">Periksa Cache</span>
+                    <div class="arrow-line"></div>
+                  </div>
+                  <div class="v-arrow arrow-2-bottom">
+                    <span class="arrow-text" id="arrow-sw-net">Periksa Jaringan</span>
+                    <div class="arrow-line"></div>
+                  </div>
+                  <div class="v-node node-cache">
+                    <div class="node-icon">💾</div>
+                    <span>Cache Storage</span>
+                  </div>
+                  <div class="v-node node-network">
+                    <div class="node-icon">🌐</div>
+                    <span>Server/Internet</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SERVICE WORKER SANDBOX -->
+      <section id="tab-sandbox" class="tab-content">
+        <div class="section-header">
+          <h2>Sandbox & Simulasi Service Worker</h2>
+          <p>Pahami daur hidup (lifecycle) Service Worker secara interaktif.</p>
+        </div>
+
+        <div class="grid-2-1">
+          <div class="card">
+            <h3>Daur Hidup Service Worker (Simulasi)</h3>
+            <p>Klik tombol untuk mensimulasikan langkah-langkah instalasi Service Worker di browser.</p>
+            
+            <div class="lifecycle-steps">
+              <div class="step-card" id="step-register">
+                <div class="step-num">1</div>
+                <div class="step-info">
+                  <h4>Registration (Pendaftaran)</h4>
+                  <p>Browser mengunduh dan mendaftarkan file <code>sw.js</code>.</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-sim-register">Daftar</button>
+              </div>
+
+              <div class="step-card" id="step-install">
+                <div class="step-num">2</div>
+                <div class="step-info">
+                  <h4>Installing (Menginstal)</h4>
+                  <p>Service Worker diaktifkan pertama kali, memicu event <code>install</code> untuk caching aset statis.</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-sim-install" disabled>Instal</button>
+              </div>
+
+              <div class="step-card" id="step-waiting">
+                <div class="step-num">3</div>
+                <div class="step-info">
+                  <h4>Waiting (Menunggu)</h4>
+                  <p>Jika ada SW baru, ia akan menunggu hingga semua tab/aplikasi lama ditutup oleh pengguna.</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-sim-skip" disabled>Skip Waiting</button>
+              </div>
+
+              <div class="step-card" id="step-activate">
+                <div class="step-num">4</div>
+                <div class="step-info">
+                  <h4>Activating & Activated (Aktif)</h4>
+                  <p>SW mengambil alih kendali halaman. Event <code>activate</code> berjalan untuk membersihkan cache usang.</p>
+                </div>
+                <button class="btn btn-sm btn-outline" id="btn-sim-activate" disabled>Aktifkan</button>
+              </div>
+            </div>
+            
+            <div style="margin-top: 20px; display: flex; gap: 10px;">
+              <button class="btn btn-primary" id="btn-run-request" disabled>Simulasikan Fetch (Ambil Data)</button>
+              <button class="btn btn-outline" id="btn-reset-sw">Reset Simulasi</button>
+            </div>
+          </div>
+
+          <div class="card card-dark flex-col">
+            <div class="card-header-row">
+              <h3>Console Logger (Simulasi)</h3>
+              <span class="console-badge">Log Keaktifan</span>
+            </div>
+            <div id="sim-console" class="console-body">
+              <div class="console-line system">[Sistem] Siap melakukan simulasi Service Worker. Silakan klik tombol "Daftar" di langkah 1.</div>
+            </div>
+            <button class="btn btn-sm btn-outline" style="align-self: flex-end; margin-top: 10px;" id="btn-clear-console">Hapus Log</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: MANIFEST SIMULATOR -->
+      <section id="tab-manifest" class="tab-content">
+        <div class="section-header">
+          <h2>Web App Manifest Simulator</h2>
+          <p>Ubah pengaturan di bawah ini untuk melihat bagaimana PWA Anda akan terlihat di perangkat mobile secara real-time.</p>
+        </div>
+
+        <div class="grid-1-1">
+          <!-- Form Input Manifest -->
+          <div class="card">
+            <h3>Konfigurasi JSON Manifest</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="m-name">Name (Nama Aplikasi)</label>
+                <input type="text" id="m-name" value="PWA Academy - Belajar PWA" placeholder="Contoh: Toko Online Kita">
+                <small>Digunakan pada splash screen dan dialog instalasi.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="m-short-name">Short Name (Nama Pendek)</label>
+                <input type="text" id="m-short-name" value="PWALabs" placeholder="Contoh: TokoKita">
+                <small>Ditampilkan di bawah ikon layar utama perangkat.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="m-theme-color">Theme Color (Warna Tema)</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="m-theme-color" value="#4364F7">
+                  <input type="text" id="m-theme-color-hex" value="#4364F7">
+                </div>
+                <small>Mewarnai bar navigasi/status bar browser perangkat mobile.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="m-bg-color">Background Color (Warna Latar)</label>
+                <div class="color-picker-wrapper">
+                  <input type="color" id="m-bg-color" value="#ffffff">
+                  <input type="text" id="m-bg-color-hex" value="#ffffff">
+                </div>
+                <small>Warna latar belakang splash screen saat aplikasi dimuat.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="m-display">Display Mode</label>
+                <select id="m-display">
+                  <option value="standalone" selected>standalone (Sembunyikan UI Browser)</option>
+                  <option value="minimal-ui">minimal-ui (Tampilkan tombol navigasi minim)</option>
+                  <option value="fullscreen">fullscreen (Gunakan seluruh layar)</option>
+                  <option value="browser">browser (Seperti tab web biasa)</option>
+                </select>
+                <small>Menentukan tampilan window dari PWA setelah diinstal.</small>
+              </div>
+            </div>
+            
+            <div class="code-output-header">
+              <span>Hasil manifest.json</span>
+              <button class="btn btn-sm btn-outline" id="btn-copy-manifest">Salin JSON</button>
+            </div>
+            <pre class="code-block"><code id="manifest-json-code"></code></pre>
+          </div>
+
+          <!-- Preview Smartphone -->
+          <div class="phone-preview-container">
+            <div class="preview-tabs">
+              <button class="preview-tab active" data-preview="homescreen">Layar Utama</button>
+              <button class="preview-tab" data-preview="splash">Splash Screen</button>
+              <button class="preview-tab" data-preview="browser-bar">Bar Browser</button>
+            </div>
+
+            <!-- Home Screen Phone Mockup -->
+            <div class="phone-mockup" id="phone-homescreen">
+              <div class="phone-notch"></div>
+              <div class="phone-screen homescreen-bg">
+                <div class="phone-status-bar">
+                  <span>10:00</span>
+                  <div class="status-icons">🔋 📶 📶</div>
+                </div>
+                
+                <div class="grid-app-icons">
+                  <div class="app-icon-item placeholder-icon">
+                    <div class="icon-shape bg-gray">⚙️</div>
+                    <span>Setelan</span>
+                  </div>
+                  <div class="app-icon-item placeholder-icon">
+                    <div class="icon-shape bg-green">💬</div>
+                    <span>Chat</span>
+                  </div>
+                  <!-- The PWA Icon being edited -->
+                  <div class="app-icon-item pwa-active-icon">
+                    <div class="icon-shape pwa-preview-bg">
+                      <svg viewBox="0 0 512 512" class="pwa-svg-icon">
+                        <use href="icon.svg#bg-grad"></use>
+                        <path d="M280,120 L160,260 L240,260 L200,400 L352,220 L272,220 Z" fill="#ffffff" />
+                      </svg>
+                    </div>
+                    <span id="preview-short-name">PWALabs</span>
+                  </div>
+                </div>
+                
+                <div class="dock-bar">
+                  <div class="dock-icon">📞</div>
+                  <div class="dock-icon">🌐</div>
+                  <div class="dock-icon">📷</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Splash Screen Phone Mockup -->
+            <div class="phone-mockup" id="phone-splash" style="display: none;">
+              <div class="phone-notch"></div>
+              <div class="phone-screen" id="preview-splash-bg" style="background-color: #ffffff;">
+                <div class="phone-status-bar dark-text">
+                  <span>10:00</span>
+                  <div class="status-icons">🔋 📶 📶</div>
+                </div>
+                
+                <div class="splash-center">
+                  <div class="splash-icon">
+                    <svg viewBox="0 0 512 512" class="pwa-svg-icon" style="width: 96px; height: 96px;">
+                      <use href="icon.svg#bg-grad"></use>
+                      <path d="M280,120 L160,260 L240,260 L200,400 L352,220 L272,220 Z" fill="#ffffff" />
+                    </svg>
+                  </div>
+                  <h3 id="preview-app-name" style="color: #333333; margin-top: 15px; font-weight: 600; text-align: center;">PWA Academy - Belajar PWA</h3>
+                </div>
+              </div>
+            </div>
+
+            <!-- Browser Address Bar Mockup -->
+            <div class="phone-mockup" id="phone-browser-bar" style="display: none;">
+              <div class="phone-notch"></div>
+              <div class="phone-screen browser-bg">
+                <!-- Browser Bar with Dynamic color -->
+                <div class="browser-header-mock" id="preview-browser-header" style="background-color: #4364F7;">
+                  <div class="browser-status-bar">
+                    <span>10:00</span>
+                    <div class="status-icons">🔋 📶</div>
+                  </div>
+                  <div class="browser-url-bar">
+                    <span class="lock-icon">🔒</span>
+                    <span class="url-text">academy.pwa.dev</span>
+                  </div>
+                </div>
+                
+                <div class="browser-dummy-content">
+                  <div class="dummy-line title"></div>
+                  <div class="dummy-line text"></div>
+                  <div class="dummy-line text"></div>
+                  <div class="dummy-line text width-80"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: KUIS INTERAKTIF -->
+      <section id="tab-kuis" class="tab-content">
+        <div class="section-header">
+          <h2>Kuis Pemahaman PWA</h2>
+          <p>Uji pengetahuanmu seputar PWA, dapatkan skor maksimal dan buka lencana kehormatan!</p>
+        </div>
+
+        <div class="grid-2-1">
+          <!-- Quiz Container -->
+          <div class="card" id="quiz-container">
+            <div id="quiz-start-screen">
+              <div class="quiz-intro-icon">🏆</div>
+              <h3>PWA Academy Challenge</h3>
+              <p>Kuis ini terdiri dari 6 pertanyaan pilihan ganda untuk menguji pemahaman Anda tentang Service Worker, Manifest, Caching, dan kriteria PWA.</p>
+              <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+              
+              <div class="high-score-box" id="high-score-display">
+                Skor Tertinggi Anda: <strong id="high-score-val">0</strong>
+              </div>
+            </div>
+
+            <div id="quiz-play-screen" style="display: none;">
+              <div class="quiz-header">
+                <span class="quiz-progress">Pertanyaan <span id="quiz-current-num">1</span> dari <span id="quiz-total-num">6</span></span>
+                <div class="quiz-timer" id="quiz-timer">Sisa: 30s</div>
+              </div>
+              
+              <div class="progress-bar-container mini">
+                <div id="quiz-progress-bar" class="progress-bar" style="width: 0%"></div>
+              </div>
+              
+              <h3 id="quiz-question-text" class="quiz-question">Pertanyaan kuis akan muncul di sini?</h3>
+              
+              <div class="quiz-options" id="quiz-options-container">
+                <!-- Dynamic options -->
+              </div>
+            </div>
+
+            <div id="quiz-result-screen" style="display: none;">
+              <div class="quiz-result-icon" id="quiz-result-icon">🎉</div>
+              <h3 id="quiz-result-title">Kuis Selesai!</h3>
+              <div class="score-display">
+                <span class="score-num" id="quiz-score-num">0</span>
+                <span class="score-label">Skor Akhir</span>
+              </div>
+              <p id="quiz-result-message">Selamat! Kamu berhasil menyelesaikan kuis.</p>
+              
+              <div class="badge-unlock-notification" id="badge-unlocked-alert" style="display: none;">
+                <div class="badge-icon" id="unlocked-badge-icon">🏅</div>
+                <div class="badge-info">
+                  <h4>Lencana Baru Terbuka!</h4>
+                  <p id="unlocked-badge-name">PWA Enthusiast</p>
+                </div>
+              </div>
+              
+              <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+                <button class="btn btn-primary" onclick="startQuiz()">Ulangi Kuis</button>
+                <button class="btn btn-outline" onclick="resetQuizProgress()">Reset Skor</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Stats -->
+          <div class="card flex-col">
+            <h3>Lencana Kehormatan Anda</h3>
+            <p class="text-secondary">Selesaikan kuis dengan performa maksimal untuk membuka lencana ini.</p>
+            
+            <div class="badges-list">
+              <div class="badge-item locked" id="badge-novice">
+                <div class="badge-visual">🌱</div>
+                <div class="badge-details">
+                  <h4>PWA Novice</h4>
+                  <p>Mulai kuis pertama kali.</p>
+                </div>
+              </div>
+              <div class="badge-item locked" id="badge-expert">
+                <div class="badge-visual">⚡</div>
+                <div class="badge-details">
+                  <h4>Manifest Wizard</h4>
+                  <p>Jawab benar semua tentang manifest (Skor &ge; 80).</p>
+                </div>
+              </div>
+              <div class="badge-item locked" id="badge-sw-guru">
+                <div class="badge-visual">🧙‍♂️</div>
+                <div class="badge-details">
+                  <h4>Service Worker Guru</h4>
+                  <p>Raih skor sempurna 100% pada kuis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: LIGHTHOUSE AUDIT -->
+      <section id="tab-audit" class="tab-content">
+        <div class="section-header">
+          <h2>Lighthouse PWA Audit Simulator</h2>
+          <p>Jalankan audit pada tab ini untuk menguji kelayakan aplikasi web ini sebagai Progressive Web App sesungguhnya!</p>
+        </div>
+
+        <div class="card text-center" id="audit-initial">
+          <div class="audit-icon-start">⚙️</div>
+          <h3>Uji Kelayakan PWA Anda</h3>
+          <p>Kami akan mendeteksi status instalasi, keaktifan Service Worker asli, ketersediaan manifest, serta koneksi terenkripsi HTTPS.</p>
+          <button class="btn btn-primary btn-lg" id="btn-run-audit">Mulai Audit PWA</button>
+        </div>
+
+        <div class="card" id="audit-running" style="display: none;">
+          <div class="loading-ring-container">
+            <div class="loading-ring"></div>
+            <div class="loading-text">Menganalisis file PWA...</div>
+          </div>
+          <p class="text-center text-secondary">Mengevaluasi Service Worker, Web App Manifest, dan Responsivitas Jaringan...</p>
+        </div>
+
+        <div class="card" id="audit-results" style="display: none;">
+          <div class="audit-results-header">
+            <h3>Hasil Audit Lighthouse PWA</h3>
+            <button class="btn btn-sm btn-outline" id="btn-re-audit">Ulangi Audit</button>
+          </div>
+
+          <div class="audit-score-summary">
+            <div class="score-circle-container">
+              <svg viewBox="0 0 36 36" class="circular-chart blue">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <path id="audit-score-path" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                <text x="18" y="20.35" class="percentage" id="audit-score-text">0</text>
+              </svg>
+              <span class="score-title">Skor PWA</span>
+            </div>
+            <div class="score-verdict">
+              <h4 id="verdict-title">Bagus Sekali!</h4>
+              <p id="verdict-desc">Aplikasi ini memenuhi kriteria utama Progressive Web App.</p>
+            </div>
+          </div>
+
+          <div class="audit-details-list">
+            <!-- Dynamic checks will go here -->
+            <div class="audit-item" id="audit-https">
+              <span class="audit-status-icon">✅</span>
+              <div class="audit-item-info">
+                <h4>Disajikan Melalui Protokol HTTPS / Localhost</h4>
+                <p>Mengamankan komunikasi data antara klien dan server. Penting untuk keamanan Service Worker.</p>
+              </div>
+            </div>
+            <div class="audit-item" id="audit-sw">
+              <span class="audit-status-icon">✅</span>
+              <div class="audit-item-info">
+                <h4>Mendaftarkan Service Worker</h4>
+                <p>Service Worker berhasil terdaftar dan memproses fetch request secara mandiri.</p>
+              </div>
+            </div>
+            <div class="audit-item" id="audit-manifest">
+              <span class="audit-status-icon">✅</span>
+              <div class="audit-item-info">
+                <h4>Menyertakan Web App Manifest yang Valid</h4>
+                <p>File manifest.json ditemukan, dibaca dengan benar, dan menyertakan ikon serta display mode.</p>
+              </div>
+            </div>
+            <div class="audit-item" id="audit-installable">
+              <span class="audit-status-icon">✅</span>
+              <div class="audit-item-info">
+                <h4>Aplikasi Dapat Diinstal (Installable)</h4>
+                <p>Browser mendeteksi event installable banner (Add to Home Screen) untuk aplikasi ini.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>&copy; 2026 PWA Academy. Dibuat dengan &hearts; untuk pembelajaran Progressive Web Apps.</p>
+      <div class="footer-links">
+        <a href="#belajar" onclick="navigateToTab('belajar')">Dasar</a>
+        <a href="#sandbox" onclick="navigateToTab('sandbox')">Sandbox</a>
+        <a href="#manifest" onclick="navigateToTab('manifest')">Manifest</a>
+        <a href="#kuis" onclick="navigateToTab('kuis')">Kuis</a>
+        <a href="#audit" onclick="navigateToTab('audit')">Audit</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
